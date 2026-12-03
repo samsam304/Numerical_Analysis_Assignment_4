@@ -15,7 +15,6 @@ w = h*ones(n+1,1);
 w(1) = h/2;
 w(end) = h/2;
 
-% Initialize coefficient matrix and RHS vector
 A = zeros(n+1,n+1);
 B = zeros(n+1,1);
 
@@ -35,11 +34,14 @@ for i = 1:n+1
     end
 end
 
-% Solve linear system
 u = GaussianElimination(A,B);
 
-fprintf("\nx_i and u(x_i) for trapezoid\n")
-disp([x',u]);
+Results = table(x',u, ...
+    'VariableNames',{'x_i','u(x_i)'});
+
+fprintf('\nTrapezoid rule:\n')
+disp(Results);
+
 
 %% Problem 1(c)
 a = 0;
@@ -58,12 +60,9 @@ w = zeros(n+1,1);
 
 w(1) = h/3;         % Endpoint weights
 w(end) = h/3;
-
 w(2:2:n) = 4*h/3;   % Odd mathematical indices
-
 w(3:2:n-1) = 2*h/3; % Even mathematical indices
 
-% Initialize coefficient matrix and RHS vector
 A = zeros(n+1,n+1);
 B = zeros(n+1,1);
 
@@ -83,8 +82,10 @@ for i = 1:n+1
     end
 end
 
-% Solve linear system
 u = GaussianElimination(A,B);
 
-fprintf("\nx_i and u(x_i) for Simpsons\n")
-disp([x',u]);
+Results = table(x',u, ...
+    'VariableNames',{'x_i','u(x_i)'});
+
+fprintf('\nSimpsons rule:\n')
+disp(Results);

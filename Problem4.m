@@ -24,6 +24,17 @@ fprintf('Gaussian Elimination:          %.6e seconds\n',t_g);
 fprintf('Jacobi Method:                 %.6e seconds\n',t_j);
 fprintf('Gauss-Seidel Method:           %.6e seconds\n',t_gs);
 
+% Validate errors 
+exact = GaussianElimination(A,b);
+x_j = JacobiMethod(A,b,x0,TOL,N);
+x_gs = GaussSeidel(A,b,x0,TOL,N);
+
+err_j = norm(exact - x_j, inf);
+err_gs = norm(exact - x_gs, inf);
+
+fprintf('\nJacobi Error:                 %.6e\n',err_j);
+fprintf('Gauss-Seidel Error:           %.6e\n',err_gs);
+
 % Compute spectral radius 
 % Decompose A = D - L - U
 D = diag(diag(A));

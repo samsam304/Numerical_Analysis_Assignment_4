@@ -5,6 +5,7 @@ y = [4.3, 6.2, 10.1, 13.5, 19.8, 22.6, 24.7, 29.2];
 A = zeros(4, 4);
 b = zeros(4, 1);
 
+% Construct linear system 
 for j = 1:4
     for k = 1:4
         A(j, k) = sum(x.^(j + k - 2));
